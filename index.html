@@ -3,72 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AP Calculus AB Unit 4 interactive practice and mastery certificates for Topics 4.6 and 4.7.">
+<meta name="description" content="AP Calculus AB Unit 4 learning ladders and mastery challenges for Topics 4.6 and 4.7.">
 <title>AP Calculus AB | Learning Hub</title>
 <style>
 :root{--navy:#142b46;--ink:#182b3c;--muted:#526579;--teal:#087b71;--line:#d8e4e9;--bg:#f2f6f8;--white:#fff}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
-header{background:var(--navy);color:var(--white);border-bottom:5px solid #63b4a7;padding:clamp(28px,6vw,70px) 24px}
-.container{max-width:1050px;margin:0 auto}
-.brand{font-size:14px;font-weight:700;letter-spacing:.055em;color:#add6d1;margin-bottom:16px}
-h1{font-size:clamp(34px,6vw,56px);margin:0;line-height:1.1;letter-spacing:-.04em}
-header p{color:#d0dce8;font-size:18px;max-width:680px;margin:18px 0 0}
-main{max-width:1098px;margin:auto;padding:33px 24px 44px}
+header{background:var(--navy);color:var(--white);border-bottom:5px solid #63b4a7;padding:clamp(28px,5vw,60px) 24px}
+.container{max-width:1110px;margin:0 auto}
+.brand{font-size:14px;font-weight:700;letter-spacing:.055em;color:#add6d1;margin-bottom:14px}
+h1{font-size:clamp(34px,6vw,53px);margin:0;line-height:1.1;letter-spacing:-.04em}
+header p{color:#d0dce8;font-size:18px;max-width:730px;margin:17px 0 0}
+main{max-width:1158px;margin:auto;padding:30px 24px 44px}
 h2{font-size:25px;line-height:1.3;letter-spacing:-.025em;margin:0 0 17px}
 .activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.activity{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #1a3f5610;padding:25px;display:flex;flex-direction:column;align-items:start;min-width:0}
-.topic{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:12px}
-.activity h3{font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
-.activity p{color:var(--muted);margin:0 0 15px}
-.formula{background:#eaf2f8;border-radius:10px;padding:12px 15px;font:21px/1.5 Georgia,serif;color:#234c6d;margin:0 0 17px;width:100%;overflow-wrap:anywhere}
-.activity ul{padding-left:20px;color:#344b5d;flex:1;margin:0 0 22px}
-.activity li+li{margin-top:5px}
-.launch{display:block;color:#fff;background:#145b73;border-radius:10px;text-decoration:none;text-align:center;font-weight:700;padding:12px 18px;width:100%;margin-top:auto}
-.launch:hover{background:#10475c}
+.topic-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #1a3f5610;min-width:0;overflow:hidden}
+.topic-heading{padding:24px 24px 20px;background:linear-gradient(180deg,#f6fafb,#fff)}
+.topic-label{font-size:13px;font-weight:750;color:var(--teal);letter-spacing:.045em;margin-bottom:9px}
+.topic-heading h3{font-size:25px;line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
+.topic-heading p{color:var(--muted);margin:0 0 15px}
+.formula{background:#eaf2f8;border-radius:10px;padding:12px 15px;font:21px/1.5 Georgia,serif;color:#234c6d;overflow-wrap:anywhere}
+.module{padding:20px 24px;border-top:1px solid var(--line)}
+.module-label{font-size:12px;letter-spacing:.055em;font-weight:750;color:#236b65;margin:0 0 5px}
+.module h4{font-size:20px;line-height:1.3;letter-spacing:-.02em;margin:0 0 7px}
+.module p{color:var(--muted);margin:0 0 13px}
+.module .details{font-size:13px;color:#405b6d;margin-bottom:13px;font-weight:600}
+.launch{display:block;text-decoration:none;text-align:center;font-weight:700;padding:11px 16px;width:100%;border-radius:9px}
+.learn{color:#18556c;background:#e6f2f6;border:1px solid #b9d5e1}
+.learn:hover{background:#d8eaf1}
+.challenge{color:white;background:#145b73;border:1px solid #145b73}
+.challenge:hover{background:#10475c}
 .launch:focus-visible{outline:3px solid #c38727;outline-offset:3px}
-.guide{margin-top:30px;padding:24px;background:white;border:1px solid var(--line);border-radius:16px}
+.guide{margin-top:28px;padding:23px;background:white;border:1px solid var(--line);border-radius:16px}
 .guide h2{font-size:20px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .step{display:flex;align-items:start;gap:12px}
 .num{font-weight:700;font-size:14px;color:#087b71;background:#e4f5ef;border-radius:8px;display:grid;place-items:center;flex:0 0 32px;height:32px}
 .step strong{display:block}
 .step p{color:var(--muted);margin:4px 0 0;font-size:14px}
-.privacy{margin:20px 0 0;color:var(--muted);font-size:14px}
+.privacy{margin:20px 0 0;color:var(--muted);font-size:13px}
 footer{padding:0 24px 25px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:720px){.activities,.steps{grid-template-columns:1fr}.activity{padding:20px}main{padding:24px 14px}.guide{padding:19px}header{padding:30px 18px}header p{font-size:16px}}
+@media(max-width:730px){.activities,.steps{grid-template-columns:1fr}.topic-heading,.module{padding:19px}main{padding:23px 14px}.guide{padding:19px}header{padding:30px 18px}header p{font-size:16px}}
 </style>
 </head>
 <body>
-<header><div class="container"><div class="brand">AP CALCULUS AB · UNIT 4</div><h1>Calculus Learning Hub</h1><p>Learn each concept from the beginning, practice at your own pace, and earn a certificate for every level of mastery.</p></div></header>
+<header><div class="container"><div class="brand">AP CALCULUS AB · UNIT 4</div><h1>Calculus Learning Hub</h1><p>Start with a guided learning ladder, then strengthen your skills through a separate mastery challenge. Learn at your own pace.</p></div></header>
 <main>
-<h2>Choose a topic</h2>
+<h2>Choose a topic and activity</h2>
 <div class="activities">
-<article class="activity">
-<div class="topic">TOPIC 4.6 · SKILL 1.F</div>
+<article class="topic-card">
+<div class="topic-heading">
+<div class="topic-label">TOPIC 4.6 · SKILL 1.F</div>
 <h3>Local Linearity &amp; Linearization</h3>
+<p>Approximate function values using tangent lines and explain how estimates relate to actual values.</p>
 <div class="formula" aria-label="L of x equals f of a plus f prime of a times x minus a">L(x) = f(a) + f′(a)(x − a)</div>
-<p>Approximate function values using tangent lines and explain how an estimate relates to the actual value.</p>
-<ul><li>Five theory checkpoints</li><li>Five progressively challenging levels</li><li>Five downloadable PDF certificates</li></ul>
-<a class="launch" href="topic-4-6.html">Start Topic 4.6</a>
+</div>
+<section class="module">
+<div class="module-label">LEARN FROM ZERO</div>
+<h4>Learning Ladder</h4>
+<p>Build your understanding through five guided teaching levels, from foundational vocabulary to AP-level concepts.</p>
+<div class="details">5 teaching levels · Examples · Knowledge checks · Practice</div>
+<a class="launch learn" href="learning-4-6.html">Start 4.6 Learning Ladder</a>
+</section>
+<section class="module">
+<div class="module-label">PRACTICE &amp; PROVE MASTERY</div>
+<h4>Mastery Challenge</h4>
+<p>Review the theory, solve progressively harder problems, and earn certificates for five consecutive correct answers per level.</p>
+<div class="details">5 practice levels · Randomized questions · PDF certificates</div>
+<a class="launch challenge" href="topic-4-6.html">Start 4.6 Mastery Challenge</a>
+</section>
 </article>
-<article class="activity">
-<div class="topic">TOPIC 4.7 · SKILL 3.D</div>
+<article class="topic-card">
+<div class="topic-heading">
+<div class="topic-label">TOPIC 4.7 · SKILL 3.D</div>
 <h3>Using L’Hôpital’s Rule</h3>
+<p>Recognize indeterminate forms and choose the appropriate mathematical rule to evaluate limits.</p>
 <div class="formula" aria-label="When applicable, limit of f over g equals limit of f prime over g prime">lim f/g = lim f′/g′, when applicable</div>
-<p>Recognize indeterminate forms and apply the appropriate mathematical rule to evaluate limits.</p>
-<ul><li>Five theory checkpoints</li><li>Five progressively challenging levels</li><li>Five downloadable PDF certificates</li></ul>
-<a class="launch" href="topic-4-7.html">Start Topic 4.7</a>
+</div>
+<section class="module">
+<div class="module-label">LEARN FROM ZERO</div>
+<h4>Learning Ladder</h4>
+<p>Learn limits, derivatives, indeterminate forms, and the theorem through step-by-step lessons and five levels.</p>
+<div class="details">5 teaching levels · Examples · Knowledge checks · Practice</div>
+<a class="launch learn" href="learning-4-7.html">Start 4.7 Learning Ladder</a>
+</section>
+<section class="module">
+<div class="module-label">PRACTICE &amp; PROVE MASTERY</div>
+<h4>Mastery Challenge</h4>
+<p>Apply the theorem to increasingly challenging questions, including repeated applications and AP-style problems.</p>
+<div class="details">5 practice levels · Randomized questions · PDF certificates</div>
+<a class="launch challenge" href="topic-4-7.html">Start 4.7 Mastery Challenge</a>
+</section>
 </article>
 </div>
 <section class="guide">
-<h2>How to earn mastery</h2>
+<h2>Suggested learning path</h2>
 <div class="steps">
-<div class="step"><span class="num">1</span><div><strong>Learn</strong><p>Register your name and pass the theory checkpoints.</p></div></div>
-<div class="step"><span class="num">2</span><div><strong>Practice</strong><p>Answer five consecutive questions correctly in each level. Review and restart when needed.</p></div></div>
-<div class="step"><span class="num">3</span><div><strong>Submit</strong><p>Download the certificate at the end of each level and submit it as instructed.</p></div></div>
+<div class="step"><span class="num">1</span><div><strong>Learn</strong><p>Begin with your topic’s Learning Ladder and work through the guided lessons.</p></div></div>
+<div class="step"><span class="num">2</span><div><strong>Challenge yourself</strong><p>Practice using the separate Mastery Challenge and review mistakes before retrying.</p></div></div>
+<div class="step"><span class="num">3</span><div><strong>Submit</strong><p>Download certificates from the activities you complete and submit them as instructed.</p></div></div>
 </div>
-<p class="privacy">Progress and certificate records are saved in your own browser when local storage is available. Use the same browser and device to resume. This hub does not send your name, answers or certificate records to a teacher dashboard.</p>
+<p class="privacy">The four activities save their progress independently in your own browser when local storage is available. Use the same device and browser to resume. This hub does not send your name, answers, or certificate records to a teacher dashboard.</p>
 </section>
 </main>
 <footer>AP Calculus AB · Independent learning activities</footer>
